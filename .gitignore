@@ -1,0 +1,10 @@
+docs/
+*.zip
+Thumbs.db
+.DS_Store
+
+# local screenshots and temp folders
+preview-desktop.jpg
+preview-mobile.jpg
+.tmp-media/
+~$*
