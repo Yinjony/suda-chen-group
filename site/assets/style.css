@@ -398,4 +398,6 @@ dialog::backdrop { background: #171415f2; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* The photo carousel keeps its gentle fade: the owner wants it always cross-fading. */
+  .carousel .slide.entering { animation: dissolve 1.2s ease-in-out !important; }
 }

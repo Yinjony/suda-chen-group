@@ -64,7 +64,6 @@ navigation.parentElement.addEventListener('focusout', event => {
 function slideshow(root) {
   const slides = [...root.querySelectorAll('.slide')];
   if (slides.length < 2) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dotsBox = root.querySelector('.dots');
   const prev = root.querySelector('.prev');
   const next = root.querySelector('.next');
@@ -79,14 +78,15 @@ function slideshow(root) {
     return button;
   });
   let active = 0;
-  let playing = !motion.matches;
+  // Always auto-play the fade cycle, even when the system asks to reduce motion.
+  let playing = true;
   let timer;
   let hovered = false;
 
   function schedule() {
     clearTimeout(timer);
     if (playing && !hovered && !document.hidden) {
-      timer = setTimeout(() => go(active + 1), 5000);
+      timer = setTimeout(() => go(active + 1), 3000);
     }
   }
 
@@ -104,7 +104,7 @@ function slideshow(root) {
     active = (to + slides.length) % slides.length;
     if (dots[from]) dots[from].removeAttribute('aria-current');
     if (dots[active]) dots[active].setAttribute('aria-current', 'true');
-    if (active !== from && !motion.matches) {
+    if (active !== from) {
       slides[from].setAttribute('inert', '');
       slides[from].classList.add('leaving');
       slides[active].hidden = false;
@@ -141,11 +141,6 @@ function slideshow(root) {
   });
   root.addEventListener('pointerleave', () => {
     hovered = false;
-    schedule();
-  });
-  motion.addEventListener('change', () => {
-    settle();
-    playing = !motion.matches;
     schedule();
   });
   document.addEventListener('visibilitychange', schedule);
